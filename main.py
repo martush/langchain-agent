@@ -4,7 +4,6 @@
 
 # general imports
 import os
-import httpx
 import logging
 from dotenv import load_dotenv, find_dotenv
 
@@ -61,9 +60,8 @@ def lookup_fx_rate(base: str, quote: str) -> str:
 ########################################################
 
 # Model
-# DEV ONLY - ssl verification disabled
-llm = ChatOpenAI(model       = "gpt-5-mini",
-                 http_client = httpx.Client(verify=False))
+# TLS certificates are verified by default; set SSL_CERT_FILE for a custom CA
+llm = ChatOpenAI(model       = "gpt-5-mini")
 #resp = llm.invoke("Reply with exactly: connection works")
 #print(resp.content)
 

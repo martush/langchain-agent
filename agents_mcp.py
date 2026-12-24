@@ -4,11 +4,11 @@ The ONLY change from the in-process version: tools are loaded from the MCP
 server via MultiServerMCPClient instead of imported from tools.py. Because the
 MCP client is async, building the agents happens inside an async function.
 
-The graph (supervisor_multi.py) calls build_agents() once at startup to get the
+The graph (supervisor_mcp.py) calls build_agents() once at startup to get the
 two specialists, then runs unchanged.
 """
 
-import httpx
+import sys
 from pathlib import Path
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
@@ -17,22 +17,22 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 
 load_dotenv()
 
-# DEV ONLY - ssl verify disabled
+# TLS certificates are verified by default. Behind a corporate proxy, point
+# SSL_CERT_FILE at your CA bundle instead of disabling verification.
 llm = ChatOpenAI(
     model             = "gpt-5-mini",
-    http_client       = httpx.Client(verify=False),
-    http_async_client = httpx.AsyncClient(verify=False),
     max_retries       = 5,
     timeout           = 60,
 )
 
 
-# Absolute path to the server script; the client spawns it as a subprocess (stdio).
+# Absolute path to the server script; the client spawns it as a subprocess (stdio)
+# using the same interpreter, so it sees the same installed packages.
 SERVER_PATH = str(Path(__file__).parent / "mcp_server.py")
 
 _mcp_client = MultiServerMCPClient({
     "fintech": {
-        "command": "python",
+        "command": sys.executable,
         "args": [SERVER_PATH],
         "transport": "stdio",
     }
