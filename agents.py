@@ -1,6 +1,5 @@
 # general imports
 import os
-import httpx
 import logging
 from dotenv import load_dotenv, find_dotenv
 
@@ -24,9 +23,8 @@ print(f"DEBUG: Loading .env from: {os.path.abspath(path)}")
 ####################### MODEL ##########################
 ########################################################
 
-# DEV ONLY - ssl verification disabled
+# TLS certificates are verified by default; set SSL_CERT_FILE for a custom CA
 llm = ChatOpenAI(model       = "gpt-5-mini",
-                 http_client = httpx.Client(verify=False),
                  max_retries = 5,
                  timeout     = 60
                  )

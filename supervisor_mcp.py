@@ -1,6 +1,6 @@
 """Multi-routing supervisor over MCP-sourced specialists.
 
-Compared to supervisor_multi.py the GRAPH IS UNCHANGED. Differences:
+Compared to supervisor_multi_routing.py the GRAPH IS UNCHANGED. Differences:
   - agents are loaded from the MCP server at startup (async build_agents())
   - specialist nodes use await agent.ainvoke(...) instead of .invoke(...)
   - the entry point is an async main()
